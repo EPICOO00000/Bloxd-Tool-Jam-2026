@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloxd Tool Jam 2026 — Build Tools, Not Vibe Code</title>
+  <meta
+    name="description"
+    content="The Bloxd Tool Jam 2026 is a community-run tool-building jam for Bloxd.io. No theme, free entry, no prize — and no vibe coding. AI is allowed as a tool, not as your ghostwriter."
+  />
+  <meta name="theme-color" content="#0b1a12" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preload" as="image" href="assets/img/world-canopy.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Falling pixel petals & leaves -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" aria-hidden="true"><div id="scrollbar"></div></div>
+
+  <!-- Bloxd-block wood pillars with vines -->
+  <aside class="pillar pillar-left" aria-hidden="true">
+    <div class="pillar-cap pillar-cap-top"></div>
+    <svg class="vine vine-a" viewBox="0 0 90 340" xmlns="http://www.w3.org/2000/svg">
+      <path class="vine-stem" d="M46,-8 C 30,40 62,88 40,132 C 20,172 54,214 38,258 C 26,294 44,322 40,352" />
+      <path class="vine-stem thin" d="M46,-8 C 58,52 30,96 52,150" />
+      <g class="leaf l1"><rect x="24" y="40" width="10" height="10"/><rect x="18" y="48" width="6" height="6"/><rect x="32" y="48" width="6" height="6"/></g>
+      <g class="leaf l2"><rect x="52" y="86" width="11" height="11"/><rect x="45" y="95" width="7" height="7"/><rect x="61" y="95" width="7" height="7"/></g>
+      <g class="leaf l3"><rect x="22" y="138" width="10" height="10"/><rect x="16" y="146" width="6" height="6"/><rect x="30" y="146" width="6" height="6"/></g>
+      <g class="leaf l1"><rect x="46" y="186" width="12" height="12"/><rect x="38" y="196" width="8" height="8"/><rect x="56" y="196" width="8" height="8"/></g>
+      <g class="leaf l2"><rect x="22" y="242" width="10" height="10"/><rect x="16" y="250" width="6" height="6"/><rect x="30" y="250" width="6" height="6"/></g>
+      <g class="leaf l3"><rect x="38" y="292" width="9" height="9"/><rect x="33" y="299" width="6" height="6"/><rect x="49" y="299" width="6" height="6"/></g>
+      <g class="flower pink"><rect x="30" y="116" width="4" height="4"/><rect x="26" y="120" width="4" height="4"/><rect x="34" y="120" width="4" height="4"/><rect x="30" y="124" width="4" height="4"/><rect x="30" y="120" width="4" height="4" class="heart"/></g>
+      <g class="flower white"><rect x="44" y="212" width="4" height="4"/><rect x="40" y="216" width="4" height="4"/><rect x="48" y="216" width="4" height="4"/><rect x="44" y="220" width="4" height="4"/><rect x="44" y="216" width="4" height="4" class="heart"/></g>
+    </svg>
+    <svg class="vine vine-b" viewBox="0 0 90 340" xmlns="http://www.w3.org/2000/svg">
+      <path class="vine-stem" d="M30,-8 C 48,52 14,110 44,158 C 66,196 26,248 46,300 C 56,326 44,340 48,352" />
+      <g class="leaf l2"><rect x="44" y="52" width="11" height="11"/><rect x="37" y="61" width="7" height="7"/><rect x="53" y="61" width="7" height="7"/></g>
+      <g class="leaf l3"><rect x="18" y="118" width="10" height="10"/><rect x="12" y="126" width="6" height="6"/><rect x="26" y="126" width="6" height="6"/></g>
+      <g class="leaf l1"><rect x="40" y="176" width="11" height="11"/><rect x="33" y="185" width="7" height="7"/><rect x="49" y="185" width="7" height="7"/></g>
+      <g class="leaf l2"><rect x="30" y="256" width="10" height="10"/><rect x="24" y="264" width="6" height="6"/><rect x="38" y="264" width="6" height="6"/></g>
+      <g class="flower amber"><rect x="36" y="96" width="4" height="4"/><rect x="32" y="100" width="4" height="4"/><rect x="40" y="100" width="4" height="4"/><rect x="36" y="104" width="4" height="4"/><rect x="36" y="100" width="4" height="4" class="heart"/></g>
+    </svg>
+    <div class="pillar-base"><span class="px-flower amber"></span><span class="px-flower pink"></span><span class="px-flower white"></span></div>
+    <div class="pillar-cap pillar-cap-bottom"></div>
+  </aside>
+
+  <aside class="pillar pillar-right" aria-hidden="true">
+    <div class="pillar-cap pillar-cap-top"></div>
+    <svg class="vine vine-a mirror" viewBox="0 0 90 340" xmlns="http://www.w3.org/2000/svg">
+      <path class="vine-stem" d="M44,-8 C 26,48 58,96 36,140 C 18,180 56,222 40,264 C 28,300 46,326 42,352" />
+      <path class="vine-stem thin" d="M44,-8 C 56,60 24,104 50,158 C 66,196 36,240 52,288" />
+      <g class="leaf l3"><rect x="26" y="46" width="10" height="10"/><rect x="20" y="54" width="6" height="6"/><rect x="34" y="54" width="6" height="6"/></g>
+      <g class="leaf l1"><rect x="50" y="98" width="12" height="12"/><rect x="42" y="108" width="8" height="8"/><rect x="60" y="108" width="8" height="8"/></g>
+      <g class="leaf l2"><rect x="24" y="152" width="10" height="10"/><rect x="18" y="160" width="6" height="6"/><rect x="32" y="160" width="6" height="6"/></g>
+      <g class="leaf l3"><rect x="44" y="224" width="11" height="11"/><rect x="37" y="233" width="7" height="7"/><rect x="53" y="233" width="7" height="7"/></g>
+      <g class="flower white"><rect x="34" y="120" width="4" height="4"/><rect x="30" y="124" width="4" height="4"/><rect x="38" y="124" width="4" height="4"/><rect x="34" y="128" width="4" height="4"/><rect x="34" y="124" width="4" height="4" class="heart"/></g>
+      <g class="flower pink"><rect x="42" y="266" width="4" height="4"/><rect x="38" y="270" width="4" height="4"/><rect x="46" y="270" width="4" height="4"/><rect x="42" y="274" width="4" height="4"/><rect x="42" y="270" width="4" height="4" class="heart"/></g>
+    </svg>
+    <svg class="vine vine-b mirror" viewBox="0 0 90 340" xmlns="http://www.w3.org/2000/svg">
+      <path class="vine-stem" d="M56,-8 C 38,44 66,102 40,152 C 22,190 58,240 42,292" />
+      <g class="leaf l1"><rect x="40" y="64" width="11" height="11"/><rect x="33" y="73" width="7" height="7"/><rect x="49" y="73" width="7" height="7"/></g>
+      <g class="leaf l2"><rect x="50" y="140" width="10" height="10"/><rect x="44" y="148" width="6" height="6"/><rect x="58" y="148" width="6" height="6"/></g>
+      <g class="leaf l3"><rect x="28" y="212" width="10" height="10"/><rect x="22" y="220" width="6" height="6"/><rect x="36" y="220" width="6" height="6"/></g>
+      <g class="flower amber"><rect x="44" y="104" width="4" height="4"/><rect x="40" y="108" width="4" height="4"/><rect x="48" y="108" width="4" height="4"/><rect x="44" y="112" width="4" height="4"/><rect x="44" y="108" width="4" height="4" class="heart"/></g>
+    </svg>
+    <div class="pillar-base"><span class="px-flower pink"></span><span class="px-flower amber"></span><span class="px-flower white"></span></div>
+    <div class="pillar-cap pillar-cap-bottom"></div>
+  </aside>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Bloxd Tool Jam 2026 — home">
+        <svg class="brand-cube" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true" shape-rendering="crispEdges">
+          <rect x="1" y="1" width="32" height="32" rx="7" fill="#122a1b" stroke="#2f5238" stroke-width="2"/>
+          <polygon points="17,7 26,12.5 17,18 8,12.5" fill="#6fce62"/>
+          <polygon points="8,12.5 17,18 17,27 8,21.5" fill="#7a4f26"/>
+          <polygon points="26,12.5 17,18 17,27 26,21.5" fill="#5e3a1a"/>
+          <polygon points="17,7 26,12.5 22.5,15 13.5,10.2" fill="#8ee06a"/>
+        </svg>
+        <span class="brand-text">
+          <strong>Bloxd Tool Jam</strong>
+          <span>2026</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#jam" data-spy="jam">The Jam</a></li>
+        <li><a href="#rules" data-spy="rules">The One Rule</a></li>
+        <li><a href="#details" data-spy="details">Format</a></li>
+        <li><a href="#faq" data-spy="faq">FAQ</a></li>
+      </ul>
+
+      <a class="btn btn-primary btn-nav" href="https://discord.ly/playbloxd" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.2a18 18 0 0 1 4.4 2.1 16.7 16.7 0 0 0-14.4 0A18 18 0 0 1 9.2 4.2L8.6 3a19.8 19.8 0 0 0-4.9 1.5C1.6 8.2 1.1 11.9 1.4 15.5a19.9 19.9 0 0 0 6 3l1.2-1.9a13.1 13.1 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4a13.1 13.1 0 0 1-2 1l1.2 1.9a19.9 19.9 0 0 0 6-3c.3-4.1-.8-7.7-3.1-11.1ZM9.6 13.3c-1.2 0-2.1-1.1-2.1-2.4 0-1.4.9-2.5 2.1-2.5s2.2 1.1 2.1 2.5c0 1.3-1 2.4-2.1 2.4Zm4.8 0c-1.2 0-2.1-1.1-2.1-2.4 0-1.4.9-2.5 2.1-2.5s2.2 1.1 2.1 2.5c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+        Join the Discord
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#jam">The Jam</a>
+      <a href="#rules">The One Rule</a>
+      <a href="#details">Format</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://discord.ly/playbloxd" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Join the Discord</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero" aria-label="Bloxd Tool Jam 2026">
+      <div class="hero-bg" role="img" aria-label="In-game screenshot of a Bloxd voxel world: grassy canopy leaves, cherry blossoms and a rocky quarry mountain"></div>
+      <div class="hero-tint"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy reveal in">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Community jam · bloxd.io · Nov 2026 → Jan 1, 2027</p>
+          <h1 class="hero-title">
+            BLOXD<br />
+            TOOL&nbsp;JAM <em>2026</em>
+          </h1>
+          <p class="hero-lede">
+            We’re hosting a <strong>Bloxd Tool Jam</strong> — a no-theme, free-to-enter jam where you build
+            <strong>tools for Bloxd.io</strong>, not just projects <em>in</em> Bloxd. Mods, editors, bots, overlays,
+            pipelines, docs — anything that makes the game better for everyone else.
+          </p>
+          <p class="hero-nonnegotiable">
+            <span class="stamp-inline">NO VIBE&nbsp;CODING</span>
+            AI is allowed as a <strong>tool</strong>. It is not allowed as a ghostwriter.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="https://discord.ly/playbloxd" target="_blank" rel="noopener noreferrer">
+              Enter via the Bloxd Discord
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#rules">Read the one rule</a>
+          </div>
+          <ul class="chip-row" aria-label="Jam facts">
+            <li class="chip"><span class="chip-key">THEME</span>None — wide open</li>
+            <li class="chip"><span class="chip-key">ENTRY</span>Free</li>
+            <li class="chip"><span class="chip-key">PRIZE</span>None</li>
+            <li class="chip"><span class="chip-key">STACK</span>Whatever you know</li>
+          </ul>
+        </div>
+
+        <div class="hero-side reveal in">
+          <button class="cube-scene" id="cubeScene" aria-label="A lucky grass block. Click it.">
+            <div class="cube" aria-hidden="true">
+              <div class="face face-top"></div>
+              <div class="face face-left"></div>
+              <div class="face face-right"></div>
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-bottom"></div>
+            </div>
+            <span class="cube-hint">psst — click the block</span>
+          </button>
+
+          <div class="countdown-card" role="timer" aria-label="Time left until submissions close">
+            <p class="countdown-label">Submissions close Jan 1, 2027</p>
+            <div class="countdown-digits" id="countdown">
+              <div class="cd-cell"><span class="cd-num" id="cd-days">00</span><span class="cd-cap">days</span></div>
+              <div class="cd-sep" aria-hidden="true">:</div>
+              <div class="cd-cell"><span class="cd-num" id="cd-hours">00</span><span class="cd-cap">hrs</span></div>
+              <div class="cd-sep" aria-hidden="true">:</div>
+              <div class="cd-cell"><span class="cd-num" id="cd-mins">00</span><span class="cd-cap">min</span></div>
+              <div class="cd-sep" aria-hidden="true">:</div>
+              <div class="cd-cell"><span class="cd-num" id="cd-secs">00</span><span class="cd-cap">sec</span></div>
+            </div>
+            <p class="countdown-foot">Submit in <strong>#tool-jam</strong> on the Bloxd Discord before the clock hits zero.</p>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#jam" aria-label="Scroll to the jam details">
+        <span class="scroll-cue-mouse"><span></span></span>
+        scroll to build
+      </a>
+      <p class="shot-credit">Background: in-game bloxd.io</p>
+    </section>
+
+    <!-- ══════════ TICKER ══════════ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack">
+        <span>No theme</span><i>◆</i><span>Free entry</span><i>◆</i><span>No prize</span><i>◆</i><span>No vibe coding</span><i>◆</i><span>AI as a tool, not a ghostwriter</span><i>◆</i><span>Tools for bloxd.io</span><i>◆</i><span>Ends Jan 1, 2027</span><i>◆</i>
+      </div>
+    </div>
+
+    <!-- ══════════ WHAT IS THE JAM ══════════ -->
+    <section class="section" id="jam" aria-labelledby="jam-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow dark">01 — The Jam</p>
+          <h2 id="jam-title">Build the tools<br />the game deserves.</h2>
+        </div>
+
+        <div class="jam-grid">
+          <figure class="shot-frame reveal">
+            <img
+              src="assets/img/world-lake.jpg"
+              alt="In-game bloxd.io screenshot — a calm lake ringed by blocky forests of green, gold and cherry-blossom trees beneath rocky peaks"
+              width="1423" height="920" loading="lazy" decoding="async"
+            />
+            <figcaption>
+              <span class="fig-dot"></span> In-game: bloxd.io — the world you’ll be building for
+            </figcaption>
+          </figure>
+
+          <div class="jam-copy reveal">
+            <p class="lede-small">
+              A <strong>Tool Jam</strong> is not a game jam. You’re not shipping another adventure map or a prettier
+              spawn island — you’re shipping the thing that makes every <em>other</em> builder’s life easier.
+            </p>
+            <p>
+              Think map editors and schematics converters, texture packs and pixel editors, modpacks and QoL
+              tweaks, price checkers and auction overlays, Discord bots, wikis, documentation sites, server
+              utilities, performance profilers, anti-grief helpers — if it helps Bloxd players, builders or
+              server hosts, it qualifies.
+            </p>
+            <div class="callout">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5h.01"/><circle cx="12" cy="12" r="9.2"/></svg>
+              <p><strong>The bar is understanding, not output.</strong> Your tool does not need to be big. It needs to be <em>yours</em> — built, understood and explainable by you.</p>
+            </div>
+            <dl class="facts">
+              <div><dt>Who</dt><dd>Anyone. Solo or in a team, any level of experience.</dd></div>
+              <div><dt>What</dt><dd>Any tool for, or around, bloxd.io — code or content.</dd></div>
+              <div><dt>When</dt><dd>Now → January 1, 2027. Submit before the clock runs out.</dd></div>
+              <div><dt>Where</dt><dd>The #tool-jam channel on the Bloxd Discord.</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <ul class="tool-chips reveal" aria-label="Example tool categories">
+          <li>Map editors</li><li>Mods &amp; scripts</li><li>Overlays &amp; HUDs</li><li>Asset pipelines</li><li>Texture packs</li><li>Wiki &amp; docs</li><li>Discord bots</li><li>Server utilities</li><li>Utility websites</li><li>Performance tools</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════ THE ONE RULE ══════════ -->
+    <section class="section section-tint" id="rules" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow dark">02 — The One Rule</p>
+          <h2 id="rules-title">No vibe coding.<br /><span class="text-amber">AI is a hammer, not your hands.</span></h2>
+          <p class="section-lede">
+            You may absolutely use AI while building. What you may not do is let it build the thing
+            <em>for</em> you while you watch. The jam is about craft — and craft leaves fingerprints.
+          </p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card rule-no tilt reveal" aria-label="Not allowed: vibe coding">
+            <header>
+              <span class="rule-icon rule-icon-no" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </span>
+              <div>
+                <p class="rule-kicker">Not allowed</p>
+                <h3>Vibe coding</h3>
+              </div>
+            </header>
+            <ul class="rule-list">
+              <li>Prompting an AI until a tool <em>appears</em>, then shipping it untouched.</li>
+              <li>Committing code you can’t read, explain or debug yourself.</li>
+              <li>“It works on my machine” as your entire engineering process.</li>
+              <li>Pasting the whole problem into a chatbot and copying the essay it writes back.</li>
+              <li>Claiming authorship of logic you don’t understand.</li>
+            </ul>
+            <p class="rule-foot">If we ask “walk us through how this works” and you can’t — it’s vibe coded. It doesn’t ship.</p>
+          </article>
+
+          <div class="stamp" aria-hidden="true">
+            <div class="stamp-inner">
+              <span>NO</span>
+              <span>VIBE</span>
+              <span>CODE</span>
+            </div>
+          </div>
+
+          <article class="rule-card rule-yes tilt reveal" aria-label="Allowed: AI as a tool">
+            <header>
+              <span class="rule-icon rule-icon-yes" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>
+              </span>
+              <div>
+                <p class="rule-kicker">Allowed</p>
+                <h3>AI as a tool</h3>
+              </div>
+            </header>
+            <ul class="rule-list">
+              <li>Using AI to learn an API, a math formula or a rusty syntax — then writing it yourself.</li>
+              <li>Rubber-ducking: “why is this null here?” and actually reading the answer.</li>
+              <li>Generating boilerplate you then review, trim and own line by line.</li>
+              <li>Code review on <em>your</em> code, test ideas, edge-case hunting, doc drafts you edit.</li>
+              <li>Refactoring and debugging help — with you holding the map the whole time.</li>
+            </ul>
+            <p class="rule-foot">AI is a power tool. You still show up, wear the goggles, and know where the saw is pointed.</p>
+          </article>
+        </div>
+
+        <div class="explain-test reveal">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.34c-.83.33-.9 1.06-.9 1.66"/><circle cx="12" cy="12" r="9.2"/><path d="M12 16.8h.01"/></svg>
+          <p><strong>The Explain Test:</strong> every submission includes a short “how it works” note, and we may ask follow-ups in Discord. If you built it, you can explain it. That’s the whole rule.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ FORMAT / DETAILS ══════════ -->
+    <section class="section" id="details" aria-labelledby="details-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow dark">03 — The Format</p>
+          <h2 id="details-title">No theme. No fee.<br />No prize. No excuses.</h2>
+        </div>
+
+        <div class="detail-grid">
+          <article class="detail-card reveal">
+            <svg class="detail-icon" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="8" y="8" width="7" height="7" fill="currentColor"/><rect x="17" y="8" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2"/>
+              <rect x="8" y="17" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17" y="17" width="7" height="7" fill="currentColor"/>
+            </svg>
+            <h3>No theme</h3>
+            <p>Blank canvas on purpose. Survival maps need economy tools, PvP needs stat trackers, builders need editors. Pick the itch you know — that’s the theme.</p>
+          </article>
+
+          <article class="detail-card reveal">
+            <svg class="detail-icon" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true">
+              <circle cx="16" cy="16" r="12.5" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M10.5 16.2l4 4 7.5-8.4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Free to enter</h3>
+            <p>No entry fee, no subscription, no “premium tier.” All you owe is whatever effort you decide the idea is worth.</p>
+          </article>
+
+          <article class="detail-card reveal">
+            <svg class="detail-icon" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true">
+              <path d="M9 4h14v6a7 7 0 0 1-14 0V4Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M9 7H5.5a3.5 3.5 0 0 0 3.6 5M23 7h3.5a3.5 3.5 0 0 1-3.6 5" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M13 22h6M11.5 27h9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M16 17v5" stroke="currentColor" stroke-width="2.5"/>
+            </svg>
+            <h3>No prize</h3>
+            <p>Not a trophy, not a coin key, not a “winner” Discord role. You ship it because building it is the point — and because the community gets something real out of it.</p>
+          </article>
+
+          <article class="detail-card reveal">
+            <svg class="detail-icon" viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="4" y="7" width="24" height="21" rx="2" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M4 13h24M10 3v8M22 3v8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="9" y="17" width="4" height="4" fill="currentColor"/><rect x="15" y="17" width="4" height="4" fill="currentColor" opacity=".55"/><rect x="21" y="17" width="4" height="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            <h3>Deadline: Jan 1, 2027</h3>
+            <p>Build now, ship before the New Year. Late submissions are welcome — after all, there’s no prize to miss. But the countdown is real.</p>
+          </article>
+        </div>
+
+        <ol class="timeline reveal" aria-label="Jam timeline">
+          <li class="timeline-step done">
+            <span class="timeline-node"></span>
+            <div><p class="timeline-when">Now</p><p class="timeline-what">Build window open. Ideas welcome in #tool-jam — half-baked is fine.</p></div>
+          </li>
+          <li class="timeline-step active">
+            <span class="timeline-node"></span>
+            <div><p class="timeline-when">Dec 2026</p><p class="timeline-what">Ship progress, help others, unblock each other. Mid-jam show-and-tell.</p></div>
+          </li>
+          <li class="timeline-step">
+            <span class="timeline-node"></span>
+            <div><p class="timeline-when">Jan 1, 2027</p><p class="timeline-what">Submissions close. Post your tool + a short “how it works” note.</p></div>
+          </li>
+          <li class="timeline-step">
+            <span class="timeline-node"></span>
+            <div><p class="timeline-when">After the clock</p><p class="timeline-what">Community showcase on Discord. Glory, feedback, and making friends — that’s the loot.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════ FAQ ══════════ -->
+    <section class="section section-tint" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow dark">04 — FAQ</p>
+          <h2 id="faq-title">Fair questions,<br />straight answers.</h2>
+        </div>
+
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ CTA BAND ══════════ -->
+    <section class="cta-band" id="enter" aria-labelledby="enter-title">
+      <div class="cta-bg" role="img" aria-label="In-game bloxd.io screenshot — a quiet blocky lake at dusk, mountains and forests under the clouds"></div>
+      <div class="cta-tint"></div>
+      <div class="container cta-inner">
+        <p class="eyebrow"><span class="live-dot"></span> The countdown is running</p>
+        <h2 id="enter-title">Build the thing<br />the servers deserve.</h2>
+        <p class="cta-lede">Bring your own IDE, your own taste and your own curiosity. Leave the copy-paste at the dock.</p>
+        <div class="cta-row center">
+          <a class="btn btn-primary btn-lg" href="https://discord.ly/playbloxd" target="_blank" rel="noopener noreferrer">
+            Join the Bloxd Discord
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <button class="btn btn-ghost btn-lg" id="shareBtn" type="button">Share the jam</button>
+        </div>
+        <p class="cta-note">Submissions in <strong>#tool-jam</strong> · open theme · free entry · no prize · no vibe code</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Bloxd Tool Jam 2026 — back to top">
+          <svg class="brand-cube" viewBox="0 0 34 34" width="30" height="30" aria-hidden="true" shape-rendering="crispEdges">
+            <rect x="1" y="1" width="32" height="32" rx="7" fill="#122a1b" stroke="#2f5238" stroke-width="2"/>
+            <polygon points="17,7 26,12.5 17,18 8,12.5" fill="#6fce62"/>
+            <polygon points="8,12.5 17,18 17,27 8,21.5" fill="#7a4f26"/>
+            <polygon points="26,12.5 17,18 17,27 26,21.5" fill="#5e3a1a"/>
+          </svg>
+          <span class="brand-text"><strong>Bloxd Tool Jam</strong><span>2026</span></span>
+        </a>
+        <p class="footer-note">
+          A community-run jam for Bloxd builders and tinkerers. Not affiliated with, endorsed by, or sponsored by
+          Bloxdio. “Bloxd” and the Bloxd world belong to their respective owners.
+        </p>
+      </div>
+      <nav class="footer-col" aria-label="Jam links">
+        <p class="footer-heading">Jam</p>
+        <a href="#jam">What is this?</a>
+        <a href="#rules">The one rule</a>
+        <a href="#details">Format &amp; timeline</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <nav class="footer-col" aria-label="Community links">
+        <p class="footer-heading">Community</p>
+        <a href="https://bloxd.io" target="_blank" rel="noopener noreferrer">bloxd.io ↗</a>
+        <a href="https://discord.ly/playbloxd" target="_blank" rel="noopener noreferrer">Bloxd Discord ↗</a>
+        <a href="https://github.com/EPICOO00000/Bloxd-Tool-Jam-2026" target="_blank" rel="noopener noreferrer">This site’s source ↗</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Bloxd Tool Jam. Built with blocks, not vibe code.</p>
+      <button class="copy-link" id="copyRulesBtn" type="button">Copy the rules as text</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

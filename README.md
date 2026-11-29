@@ -31,4 +31,11 @@ python3 -m http.server 8080
 
 ## License
 
-© 2026 EPICOO00000. **All rights reserved.** No permission is granted to use, copy, modify or redistribute this repository or the site, in whole or in part, without prior written permission. See [LICENSE](LICENSE).
+© 2026 EPICOO00000. **All rights reserved** — and that includes the images
+(`assets/img/world-canopy.jpg`, `assets/img/world-lake.jpg`, logo/favicon).
+No permission is granted to use, copy, modify or redistribute any of it, in
+whole or in part, without prior written permission. See [LICENSE](LICENSE).
+
+**Single exception:** `assets/img/wood-block.png` (the 8×8 Bloxd oak-log
+block texture) is a bloxd.io game asset, © Bloxdio, and is excluded from this
+copyright — it remains the property of the game's owners.

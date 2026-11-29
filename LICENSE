@@ -1,15 +1,28 @@
 Copyright (c) 2026 EPICOO00000
 
-All rights reserved.
+ALL RIGHTS RESERVED, EXCEPT AS NOTED BELOW.
 
-No part of this repository — including, without limitation, the website's
-design, source code, text, and graphics — may be copied, reproduced,
-redistributed, modified, published, sublicensed, or used, in whole or in part,
-in any form or by any means (including digital, mechanical, print, or
-otherwise), without the prior written permission of the copyright holder,
-except as permitted by applicable law.
+Everything in this repository is covered by this notice — including, without
+limitation:
 
-In-game screenshots and imagery of bloxd.io remain the property of their
-respective rights holders (Bloxdio and the game's owners). This repository is
-community-run and is not affiliated with, endorsed by, or sponsored by
-Bloxdio.
+  • the website's design, source code, markup, stylesheets and scripts;
+  • the text content (site copy, README, FAQ, rules);
+  • the images and assets, specifically including
+      – assets/img/world-canopy.jpg
+      – assets/img/world-lake.jpg
+    and the logo/favicon artwork.
+
+No part of these works may be copied, reproduced, redistributed, modified,
+published, sublicensed, or used, in whole or in part, in any form or by any
+means (digital, mechanical, print, or otherwise), without the prior written
+permission of the copyright holder, except as permitted by applicable law.
+
+EXCEPTION — NOT COVERED BY THIS COPYRIGHT:
+
+  • assets/img/wood-block.png — the 8×8 oak-log block texture is a game
+    asset from bloxd.io and is © Bloxdio (the game's owners). It is
+    excluded from this repository's copyright and remains the property of
+    its owner.
+
+This repository is community-run and is not affiliated with, endorsed by,
+or sponsored by Bloxdio.

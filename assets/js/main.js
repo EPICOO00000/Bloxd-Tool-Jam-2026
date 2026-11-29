@@ -132,7 +132,7 @@ const FAQ = [
   },
   {
     q: "What counts as a “tool”?",
-    a: "Anything that makes Bloxd better for other people: map editors, mod packs, overlays and HUDs, asset pipelines, wikis and documentation sites, Discord bots, server utilities, stat trackers, price checkers, performance tools, accessibility helpers, utility websites — code or carefully curated content both count. If in doubt, pitch it in #tool-jam and we’ll tell you straight.",
+    a: "Anything that makes Bloxd better for other people: map editors, mod packs, overlays and HUDs, asset pipelines, wikis and documentation sites, Discord bots, server utilities, stat trackers, price checkers, performance tools, accessibility helpers, utility websites — code or carefully curated content both count. If in doubt, DM epicoo00000 and we’ll tell you straight.",
   },
   {
     q: "Who can join? Solo? Teams?",
@@ -140,7 +140,7 @@ const FAQ = [
   },
   {
     q: "How do I submit?",
-    a: "When you’re ready, post your tool in <strong>#tool-jam</strong> on the Bloxd Discord before 2027-01-01: a link to the repo/download, screenshots or a clip, and a short “how it works” note. Late entries are welcome — there’s no prize to miss — but the countdown is real.",
+    a: "When you’re ready, <strong>DM epicoo00000 on Discord before 2027-01-01</strong> — all the info means:<br>① a link to the tool (repo, download or live URL),<br>② what it is and what it does, in a sentence or two,<br>③ screenshots or a short clip,<br>④ a “how it works” note — the Explain Test,<br>⑤ team members and how you’d like credited.<br>If the DM doesn’t go through, join the Bloxd Discord first and try again. Late entries are welcome — there’s no prize to miss — but the countdown is real.",
   },
   {
     q: "Is this official — are you Bloxdio?",
@@ -255,7 +255,7 @@ const JAM_RULES_TEXT = [
   "Bloxd Tool Jam 2026",
   "— A community-run tool jam for bloxd.io. Not affiliated with Bloxdio.",
   "— No theme. Free entry. No prize.",
-  "— Deadline: submit in #tool-jam on the Bloxd Discord before Jan 1, 2027.",
+  "— Deadline: DM epicoo00000 on Discord before Jan 1, 2027, with all the info (link, screenshots, how it works).",
   "— NO VIBE CODING. AI is allowed as a tool (learning, review, boilerplate you own),",
   "  never as a ghostwriter. If you can't explain your tool, it doesn't ship.",
 ].join("\n");

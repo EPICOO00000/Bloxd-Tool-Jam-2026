@@ -1,1 +1,30 @@
-# Bloxd-Tool-Jam-2026
+# Bloxd Tool Jam 2026
+
+Website for the community-run **Bloxd Tool Jam 2026** — a no-theme, free-to-enter jam where people build tools for [bloxd.io](https://bloxd.io). No prize, and no vibe coding (AI is allowed as a tool, not as a ghostwriter).
+
+## Stack
+
+Zero-dependency static site — HTML, CSS and vanilla JS. No build step.
+
+```
+index.html
+assets/css/style.css
+assets/js/main.js
+assets/img/        # in-game bloxd.io screenshots
+favicon.svg
+```
+
+## Run locally
+
+Any static file server works:
+
+```bash
+python3 -m http.server 8080
+# then open http://localhost:8080
+```
+
+## Notes
+
+- Background and in-game images were provided by the jam organizer (actual bloxd.io gameplay screenshots).
+- Not affiliated with, endorsed by, or sponsored by Bloxdio.
+- Submissions: `#tool-jam` on the Bloxd Discord, before 2027-01-01.
